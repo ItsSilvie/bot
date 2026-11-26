@@ -206,7 +206,6 @@ export type IndexCard = {
   editions: IndexEdition[]
   effect: string
   effect_raw: string
-  element: keyof IndexCardElement
   elements: (keyof IndexCardElement)[]
   flavor: string
   last_update: string | null

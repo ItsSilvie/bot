@@ -69,7 +69,7 @@ const generateProductImport = async () => {
 
         const setCardDataObj = {
           id: cardEdition.uuid,
-          element: card.element,
+          element: card.elements[0],
           elements: card.elements,
           name: card.name,
           number: cardEdition.formattedCollectorNumber ?? `${cardEditionSet.language}-${cardEdition.collector_number}`,

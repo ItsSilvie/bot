@@ -120,7 +120,7 @@ const generateLowestPopCardsTemplate = async () => {
       anchor: '',
       cost: card.cost?.value ?? null,
       costType: card.cost?.type ?? null,
-      element: card.element,
+      element: card.elements[0],
       elements: card.elements,
       lastUpdated: card.last_update ?? new Date(0).toISOString(),
       name: card.name,
@@ -163,7 +163,7 @@ const generateLowestPopCardsTemplate = async () => {
       <span class="card-cost card-cost-${setTemplateDataEntry.costType}">
         ${setTemplateDataEntry.cost === -1 ? 'X' : setTemplateDataEntry.cost}
       </span>
-      <img class="image-element" src="https://img.silvie.org/misc/elements/${setTemplateDataEntry.element.toLowerCase()}.png" alt="${setTemplateDataEntry.element} element" />
+      ${setTemplateDataEntry.element ? `<img class="image-element" src="https://img.silvie.org/misc/elements/${setTemplateDataEntry.element.toLowerCase()}.png" alt="${setTemplateDataEntry.element} element" />` : ''}
       <abbr class="card-rarity-label card-rarity-label-${setTemplateDataEntry.rarity}" title="${Rarity[setTemplateDataEntry.rarity]}">${setTemplateDataEntry.rarity}</abbr>
       <span class="name-wrapper">
         <a href="https://index.gatcg.com/edition/${setTemplateDataEntry.editionSlug.replace(/ /g, '_')}" rel="noopener noreferrer" target="_blank">

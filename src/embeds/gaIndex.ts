@@ -19,7 +19,7 @@ const indexEmbed: IndexEmbed = async (card, edition, config) => {
     const embed = new MessageEmbed()
       .setTitle(card.name)
       .setImage(`https://img.silvie.org/api-data/${edition.uuid}.jpg`)
-      .setColor(getEmbedColorFromElement(IndexCardElement[card.element]));
+      .setColor(card.elements[0] ? getEmbedColorFromElement(IndexCardElement[card.elements[0]]) : '#111111');
 
     if (config?.imageOnly) {
       embed.setDescription(`${set.name}\n${set.prefix} · ${set.language} — ${collector_number ?? 'Unnumbered'}${edition.rarity ? ` · ${options.rarity.find(entry => `${entry.value}` === `${edition.rarity}`).text}` : '-'}`)

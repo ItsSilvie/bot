@@ -206,7 +206,6 @@ nonIndexSets.push([
         "subtypes": [
           "SPIRIT"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Lost Spirit",
         "slug": "lost-spirit",
@@ -258,7 +257,6 @@ nonIndexSets.push([
           "WARRIOR",
           "HUMAN"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Lorraine, Wandering Warrior",
         "slug": "lorraine-wandering-warrior",
@@ -316,7 +314,6 @@ nonIndexSets.push([
           "WARRIOR",
           "HUMAN"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Lorraine, Blademaster",
         "slug": "lorraine-blademaster",
@@ -375,7 +372,6 @@ nonIndexSets.push([
           "CLERIC",
           "BAUBLE"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Bauble of Abundance",
         "slug": "bauble-of-abundance",
@@ -428,7 +424,6 @@ nonIndexSets.push([
           "MAGE",
           "BAUBLE"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Life Essence Amulet",
         "slug": "life-essence-amulet",
@@ -483,7 +478,6 @@ nonIndexSets.push([
           "WARRIOR",
           "SWORD"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Ornamental Greatsword",
         "slug": "ornamental-greatsword",
@@ -536,7 +530,6 @@ nonIndexSets.push([
           "WARRIOR",
           "SWORD"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Seer's Sword",
         "slug": "seers-sword",
@@ -589,7 +582,6 @@ nonIndexSets.push([
           "WARRIOR",
           "ACCESSORY"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Sharpening Stone",
         "slug": "sharpening-stone",
@@ -642,7 +634,6 @@ nonIndexSets.push([
           "WARRIOR",
           "SWORD"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Warrior's Longsword",
         "slug": "warriors-longsword",
@@ -694,7 +685,6 @@ nonIndexSets.push([
           "WARRIOR",
           "HUMAN"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Banner Knight",
         "slug": "banner-knight",
@@ -746,7 +736,6 @@ nonIndexSets.push([
           "WARRIOR",
           "HUMAN"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Crusader of Aesa",
         "slug": "crusader-of-aesa",
@@ -798,7 +787,6 @@ nonIndexSets.push([
           "WARRIOR",
           "HUMAN"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Esteemed Knight",
         "slug": "esteemed-knight",
@@ -850,7 +838,6 @@ nonIndexSets.push([
           "WARRIOR",
           "HUMAN"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Honorable Vanguard",
         "slug": "honorable-vanguard",
@@ -902,7 +889,6 @@ nonIndexSets.push([
           "WARRIOR",
           "SKILL"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Inspiring Call",
         "slug": "inspiring-call",
@@ -954,7 +940,6 @@ nonIndexSets.push([
           "WARRIOR",
           "SWORD"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Opening Cut",
         "slug": "opening-cut",
@@ -1006,7 +991,6 @@ nonIndexSets.push([
           "WARRIOR",
           "SWORD"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Reckless Slash",
         "slug": "reckless-slash",
@@ -1058,7 +1042,6 @@ nonIndexSets.push([
           "WARRIOR",
           "SWORD"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Sudden Steel",
         "slug": "sudden-steel",
@@ -1111,7 +1094,6 @@ nonIndexSets.push([
           "ANIMAL",
           "HORSE"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Trusty Steed",
         "slug": "trusty-steed",
@@ -1163,7 +1145,6 @@ nonIndexSets.push([
           "WARRIOR",
           "HUMAN"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Veteran Soldier",
         "slug": "veteran-soldier",
@@ -1215,7 +1196,6 @@ nonIndexSets.push([
           "WARRIOR",
           "HUMAN"
         ],
-        "element": "NORM",
         "elements": ["NORM"],
         "name": "Weaponsmith",
         "slug": "weaponsmith",

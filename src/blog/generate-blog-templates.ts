@@ -168,9 +168,7 @@ const getSetElements = (set, cardData) => {
     const belongsToSet = (card.editions ?? []).some(edition => edition.set?.prefix === set.prefix);
     if (!belongsToSet) continue;
 
-    const cardElements = Array.isArray(card.elements) && card.elements.length
-      ? card.elements
-      : (card.element ? [card.element] : []);
+    const cardElements = card.elements ?? [];
 
     cardElements.forEach(element => elements.add(String(element).toUpperCase()));
   }
@@ -357,7 +355,7 @@ const generateBlogTemplates = async () => {
             anchor: '',
             cost: card.cost?.value ?? null,
             costType: card.cost?.type ?? null,
-            element: card.element,
+            element: card.elements[0],
             lastUpdated: card.last_update ?? new Date().toISOString(),
             name: card.name,
             number: '',
@@ -414,7 +412,7 @@ const generateBlogTemplates = async () => {
       <span class="card-cost card-cost-${setTemplateDataEntry.costType}">
         ${setTemplateDataEntry.cost === -1 ? 'X' : setTemplateDataEntry.cost}
       </span>
-      <img class="image-element" src="https://img.silvie.org/misc/elements/${setTemplateDataEntry.element.toLowerCase()}.png" alt="${setTemplateDataEntry.element} element" />
+      ${setTemplateDataEntry.element ? `<img class="image-element" src="https://img.silvie.org/misc/elements/${setTemplateDataEntry.element.toLowerCase()}.png" alt="${setTemplateDataEntry.element} element" />` : ''}
       <abbr class="card-rarity-label card-rarity-label-${setTemplateDataEntry.rarity}" title="${Rarity[setTemplateDataEntry.rarity]}">${setTemplateDataEntry.rarity}</abbr>
       <span class="name-wrapper">
         <a href="https://index.gatcg.com/edition/${setTemplateDataEntry.editionSlug.replace(/ /g, '_')}" rel="noopener noreferrer" target="_blank">
@@ -482,7 +480,7 @@ const generateBlogTemplates = async () => {
           anchor: '',
           cost: cardMatch.cost?.value ?? null,
           costType: cardMatch.cost?.type ?? null,
-          element: cardMatch.element,
+          element: cardMatch.elements[0],
           elements: cardMatch.elements,
           name: cardMatch.name,
           number: '',
@@ -559,7 +557,7 @@ const generateBlogTemplates = async () => {
         <span class="card-cost card-cost-${customSetTemplateDataEntry.costType}">
           ${customSetTemplateDataEntry.cost === -1 ? 'X' : customSetTemplateDataEntry.cost}
         </span>
-        <img class="image-element" src="https://img.silvie.org/misc/elements/${customSetTemplateDataEntry.element.toLowerCase()}.png" alt="${customSetTemplateDataEntry.element} element" />
+        ${customSetTemplateDataEntry.element ? `<img class="image-element" src="https://img.silvie.org/misc/elements/${customSetTemplateDataEntry.element.toLowerCase()}.png" alt="${customSetTemplateDataEntry.element} element" />` : ''}
         <abbr class="card-rarity-label card-rarity-label-${customSetTemplateDataEntry.rarity}" title="${Rarity[customSetTemplateDataEntry.rarity]}">${customSetTemplateDataEntry.rarity}</abbr>
         <span class="name-wrapper">
           <a href="https://index.gatcg.com/edition/${customSetTemplateDataEntry.editionSlug.replace(/ /g, '_')}" rel="noopener noreferrer" target="_blank">

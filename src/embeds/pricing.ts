@@ -347,8 +347,8 @@ const pricingEmbed: (card: IndexCard | {
     embed.setDescription(`**${set.name}**\n${set.prefix} · ${set.language} — ${collector_number ?? 'Unnumbered'}${edition.rarity ? ` · ${options.rarity.find(entry => `${entry.value}` === `${edition.rarity}`).text}` : '-'}`)
   }
 
-  if ("element" in card) {
-    embed.setColor(getEmbedColorFromElement(IndexCardElement[card.element]));
+  if ("elements" in card && card.elements[0]) {
+    embed.setColor(getEmbedColorFromElement(IndexCardElement[card.elements[0]]));
   }
 
   if (pricingData?.nonFoil) {

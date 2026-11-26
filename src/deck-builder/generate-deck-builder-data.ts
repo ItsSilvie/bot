@@ -69,7 +69,7 @@ const generateDeckBuilderData = async () => {
         ),
         [CardSearchDataKeys.Filter]: {
           [CardSearchFilterKeys.Classes]: card.classes ?? undefined,
-          [CardSearchFilterKeys.Element]: card.element,
+          [CardSearchFilterKeys.Element]: card.elements[0],
           [CardSearchFilterKeys.Elements]: card.elements,
           [CardSearchFilterKeys.SubTypes]: card.subtypes ?? undefined,
           [CardSearchFilterKeys.Types]: card.types ?? undefined,
