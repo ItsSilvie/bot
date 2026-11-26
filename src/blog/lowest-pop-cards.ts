@@ -118,8 +118,8 @@ const generateLowestPopCardsTemplate = async () => {
 
     const setTemplateCardObj = {
       anchor: '',
-      cost: typeof card.cost_memory === 'number' ? card.cost_memory : card.cost_reserve,
-      costType: typeof card.cost_memory === 'number' ? 'memory' : 'reserve',
+      cost: card.cost?.value ?? null,
+      costType: card.cost?.type ?? null,
       element: card.element,
       elements: card.elements,
       lastUpdated: card.last_update ?? new Date(0).toISOString(),

@@ -62,7 +62,7 @@ const generateDeckBuilderData = async () => {
       const card = cardData[j];
 
       const cardSearchDataObj: CardSearchData = {
-        [CardSearchDataKeys.CostType]: typeof card.cost_memory === 'number' ? (
+        [CardSearchDataKeys.CostType]: card.cost?.type === 'memory' ? (
           CardSearchDataValues.CostMemory
         ) : (
           CardSearchDataValues.CostReserve

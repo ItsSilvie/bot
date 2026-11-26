@@ -200,8 +200,7 @@ export enum IndexCardElement {
 export type IndexCard = {
   power: number | null
   classes: string[] | null
-  cost_memory: number | null
-  cost_reserve: number | null
+  cost: { type: 'memory' | 'reserve'; value: number } | null
   default_edition_id: string | null
   durability: number | null
   editions: IndexEdition[]

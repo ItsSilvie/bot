@@ -355,8 +355,8 @@ const generateBlogTemplates = async () => {
 
           const setTemplateCardObj = {
             anchor: '',
-            cost: typeof card.cost_memory === 'number' ? card.cost_memory : card.cost_reserve,
-            costType: typeof card.cost_memory === 'number' ? 'memory' : 'reserve',
+            cost: card.cost?.value ?? null,
+            costType: card.cost?.type ?? null,
             element: card.element,
             lastUpdated: card.last_update ?? new Date().toISOString(),
             name: card.name,
@@ -480,8 +480,8 @@ const generateBlogTemplates = async () => {
 
         const customSetTemplateCardObj = {
           anchor: '',
-          cost: typeof cardMatch.cost_memory === 'number' ? cardMatch.cost_memory : cardMatch.cost_reserve,
-          costType: typeof cardMatch.cost_memory === 'number' ? 'memory' : 'reserve',
+          cost: cardMatch.cost?.value ?? null,
+          costType: cardMatch.cost?.type ?? null,
           element: cardMatch.element,
           elements: cardMatch.elements,
           name: cardMatch.name,
