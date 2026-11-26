@@ -5,6 +5,7 @@ import nonIndexSets from './non-index-sets';
 import { getSetCategory, getSetInfo, getSetLogo, getSetMetadata } from './set-metadata';
 
 const TRACKER_REPO_LOCAL_PATH = '../silvie-monorepo/packages/@types/src/generated';
+const API_TYPES_FILE_PATH = '../silvie-monorepo/packages/api.gatcg.com/src/types/package.ts';
 const TRACKER_CDN_REPO_LOCAL_PATH = '../img.silvie.org/docs';
 const trackerDataPath = `${TRACKER_CDN_REPO_LOCAL_PATH}/cdn`;
 
@@ -303,6 +304,47 @@ export enum ${typeFormatter(key)}Name {
   ]).join('\n\n');
   
   fs.writeFileSync(`${TRACKER_REPO_LOCAL_PATH}/collection-tracker.ts`, `${optionTypes}\n\n${setListSetDataType}\n\n${setPageSetDataType}`, 'utf-8');
+
+  // Keep the public API package enums in sync with the values parsed for the tracker.
+  const apiEnums: {
+    key: string;
+    name: string;
+    formatValue?: (value: string) => string;
+  }[] = [
+    { key: 'class', name: 'GACardClass' },
+    { key: 'element', name: 'GACardElement' },
+    { key: 'rarity', name: 'GACardRarity', formatValue: value => String(Number(value)) },
+    { key: 'subtype', name: 'GACardSubtype' },
+    { key: 'type', name: 'GACardType' },
+  ];
+  const originalApiTypes = fs.readFileSync(API_TYPES_FILE_PATH, 'utf8');
+  const lineBreak = originalApiTypes.includes('\r\n') ? '\r\n' : '\n';
+  let apiTypes = originalApiTypes;
+
+  apiEnums.forEach(({ key, name, formatValue }) => {
+    const values = options[key];
+    if (!values) {
+      throw new Error(`Missing API options for ${key}.`);
+    }
+
+    const enumBody = values.map(entry => {
+      const enumKey = pascalCase(entry.text);
+      const enumValue = formatValue ? formatValue(entry.value) : JSON.stringify(entry.value);
+      return `  ${enumKey} = ${enumValue},`;
+    }).join(lineBreak);
+    const enumDefinition = `export enum ${name} {${lineBreak}${enumBody}${lineBreak}}`;
+    const enumStart = apiTypes.indexOf(`export enum ${name} {`);
+    const enumEnd = enumStart === -1 ? -1 : apiTypes.indexOf(`${lineBreak}}`, enumStart);
+    if (enumStart === -1 || enumEnd === -1) {
+      throw new Error(`Could not find ${name} in ${API_TYPES_FILE_PATH}.`);
+    }
+
+    apiTypes = `${apiTypes.slice(0, enumStart)}${enumDefinition}${apiTypes.slice(enumEnd + lineBreak.length + 1)}`;
+  });
+
+  if (apiTypes !== originalApiTypes) {
+    fs.writeFileSync(API_TYPES_FILE_PATH, apiTypes, 'utf-8');
+  }
 }
 
 generateTrackerData();
