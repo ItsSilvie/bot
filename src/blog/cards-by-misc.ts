@@ -79,7 +79,7 @@ const generateCardsByMiscTemplate = async () => {
     const templateDataElements = [];
   
     for (let i = 0; i < sortedThings.length; i++) {
-      if (i === config.limit ?? 9999999) {
+      if (i === (config.limit ?? 9999999)) {
         break;
       }
 

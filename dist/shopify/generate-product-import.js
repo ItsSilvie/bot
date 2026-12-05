@@ -116,20 +116,20 @@ const generateProductImport = async () => {
             const rarity = rarity_1.Rarity[card.rarity];
             const rarityAnVsA = ['U', 'UR'];
             const baseCardData = {
-                handle: card.slug,
-                title: `${card.number} ${card.name} (${card.rarity})`,
-                body: `<p>${card.name} is ${rarityAnVsA.includes(card.rarity) ? 'an' : 'a'} ${rarity.toLowerCase()} card in Grand Archive's ${card.setName} set.<p>`,
-                vendor: 'Weebs of the Shore',
-                category: 'Arts & Entertainment > Hobbies & Creative Arts > Collectibles > Collectible Trading Cards',
-                type: 'Trading Card',
-                tags: `Set: ${card.set}, Rarity: ${rarity}`,
-                published: 'FALSE',
-                imageSrc: `https://img.silvie.org/cdn/cards/${card.set}/${card.rarity}/${card.number}.jpg`,
-                imagePosition: '1',
-                imageAlt: card.name,
-                variantInventoryTracker: 'shopify',
-                variantWeightUnit: 'g',
-                variantSKU: card.id.toUpperCase(),
+                handle: card.slug, // Handle
+                title: `${card.number} ${card.name} (${card.rarity})`, // Title
+                body: `<p>${card.name} is ${rarityAnVsA.includes(card.rarity) ? 'an' : 'a'} ${rarity.toLowerCase()} card in Grand Archive's ${card.setName} set.<p>`, // Body (HTML)
+                vendor: 'Weebs of the Shore', // Vendor
+                category: 'Arts & Entertainment > Hobbies & Creative Arts > Collectibles > Collectible Trading Cards', // Product Category
+                type: 'Trading Card', // Type
+                tags: `Set: ${card.set}, Rarity: ${rarity}`, // Tags,
+                published: 'FALSE', // Published
+                imageSrc: `https://img.silvie.org/cdn/cards/${card.set}/${card.rarity}/${card.number}.jpg`, // Image Src
+                imagePosition: '1', // Image Position
+                imageAlt: card.name, // Image Alt Text
+                variantInventoryTracker: 'shopify', // Variant Inventory Tracker
+                variantWeightUnit: 'g', // Variant Weight Unit
+                variantSKU: card.id.toUpperCase(), // Variant SKU
                 option1Name: 'Title',
                 option1Value: 'Default Title',
             };

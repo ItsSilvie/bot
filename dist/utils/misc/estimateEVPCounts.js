@@ -18,10 +18,10 @@ const getEVPCounts = (cards, setPrefix, evpCSRTotalPopulation) => {
         };
     };
     const getTotalFoilsInSet = () => ([
-        1,
-        2,
-        3,
-        4,
+        1, // C
+        2, // U
+        3, // R
+        4, // SR
         5, // UR
     ]).reduce((n, rarity) => n + getAllFoilCardsInSetByRarity(rarity).population, 0);
     const getTotalBoosterPackCount = () => (getAllNonFoilCardsInSetByRarity(2).population / 2);

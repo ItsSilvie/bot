@@ -8,7 +8,7 @@ var CardSearchDataKeys;
     CardSearchDataKeys["LastUpdated"] = "l";
     CardSearchDataKeys["Name"] = "n";
     CardSearchDataKeys["UUID"] = "u";
-})(CardSearchDataKeys = exports.CardSearchDataKeys || (exports.CardSearchDataKeys = {}));
+})(CardSearchDataKeys || (exports.CardSearchDataKeys = CardSearchDataKeys = {}));
 var CardSearchFilterKeys;
 (function (CardSearchFilterKeys) {
     CardSearchFilterKeys["Classes"] = "c";
@@ -16,9 +16,9 @@ var CardSearchFilterKeys;
     CardSearchFilterKeys["Elements"] = "x";
     CardSearchFilterKeys["SubTypes"] = "s";
     CardSearchFilterKeys["Types"] = "t";
-})(CardSearchFilterKeys = exports.CardSearchFilterKeys || (exports.CardSearchFilterKeys = {}));
+})(CardSearchFilterKeys || (exports.CardSearchFilterKeys = CardSearchFilterKeys = {}));
 var CardSearchDataValues;
 (function (CardSearchDataValues) {
     CardSearchDataValues["CostMemory"] = "m";
     CardSearchDataValues["CostReserve"] = "r";
-})(CardSearchDataValues = exports.CardSearchDataValues || (exports.CardSearchDataValues = {}));
+})(CardSearchDataValues || (exports.CardSearchDataValues = CardSearchDataValues = {}));

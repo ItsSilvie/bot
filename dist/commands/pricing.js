@@ -51,7 +51,7 @@ const command = {
             cards = sealedProducts;
         }
         else {
-            cards = await Promise.resolve().then(() => require(path.resolve(__dirname, `../api-data/${filename}.json`)));
+            cards = await Promise.resolve(`${path.resolve(__dirname, `../api-data/${filename}.json`)}`).then(s => require(s));
         }
         if (!cards) {
             return interaction.reply({
@@ -104,7 +104,7 @@ const command = {
                 return new discord_js_1.MessageButton()
                     .setCustomId(`pricing-select --- ${set.prefix}~~~${card.uuid}~~~${edition.uuid}~~~${circulation.uuid}`)
                     .setLabel(`${card.name} (${edition.collector_number}) [${options.rarity.find(entry => `${entry.value}` === `${edition.rarity}`).text}]`)
-                    .setStyle(1 /* PRIMARY */);
+                    .setStyle(1 /* MessageButtonStyles.PRIMARY */);
             }));
             return interaction.reply({
                 content: 'I found multiple variants, which one do you want to see?',
@@ -131,7 +131,7 @@ const command = {
             setData = [...sealedProducts].sort((a, b) => a.productId - b.productId);
         }
         else {
-            setData = await Promise.resolve().then(() => require(`../api-data/${set}.json`));
+            setData = await Promise.resolve(`${`../api-data/${set}.json`}`).then(s => require(s));
         }
         return [...setData.filter((entry, index) => {
                 if (!card) {

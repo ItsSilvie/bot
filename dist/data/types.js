@@ -5,7 +5,7 @@ var CardCost;
 (function (CardCost) {
     CardCost["Memory"] = "Memory";
     CardCost["Reserve"] = "Reserve";
-})(CardCost = exports.CardCost || (exports.CardCost = {}));
+})(CardCost || (exports.CardCost = CardCost = {}));
 var CardElement;
 (function (CardElement) {
     CardElement["Arcane"] = "Arcane";
@@ -14,7 +14,7 @@ var CardElement;
     CardElement["Normal"] = "Normal";
     CardElement["Water"] = "Water";
     CardElement["Wind"] = "Wind";
-})(CardElement = exports.CardElement || (exports.CardElement = {}));
+})(CardElement || (exports.CardElement = CardElement = {}));
 var CardEffect;
 (function (CardEffect) {
     CardEffect["Banish"] = "Banish";
@@ -31,12 +31,12 @@ var CardEffect;
     CardEffect["Stealth"] = "Stealth";
     CardEffect["SpectralShift"] = "Spectral Shift";
     CardEffect["TrueSight"] = "True Sight";
-})(CardEffect = exports.CardEffect || (exports.CardEffect = {}));
+})(CardEffect || (exports.CardEffect = CardEffect = {}));
 var CardSpeed;
 (function (CardSpeed) {
     CardSpeed["Fast"] = "Fast";
     CardSpeed["Slow"] = "Slow";
-})(CardSpeed = exports.CardSpeed || (exports.CardSpeed = {}));
+})(CardSpeed || (exports.CardSpeed = CardSpeed = {}));
 var CardSubtype;
 (function (CardSubtype) {
     CardSubtype["Artifact"] = "Artifact";
@@ -45,7 +45,7 @@ var CardSubtype;
     CardSubtype["Cleric"] = "Cleric";
     CardSubtype["Sceptre"] = "Sceptre";
     CardSubtype["Sword"] = "Sword";
-})(CardSubtype = exports.CardSubtype || (exports.CardSubtype = {}));
+})(CardSubtype || (exports.CardSubtype = CardSubtype = {}));
 var CardSupertype;
 (function (CardSupertype) {
     CardSupertype["Assassin"] = "Assassin";
@@ -53,7 +53,7 @@ var CardSupertype;
     CardSupertype["Spirit"] = "Spirit";
     CardSupertype["Tamer"] = "Tamer";
     CardSupertype["Warrior"] = "Warrior";
-})(CardSupertype = exports.CardSupertype || (exports.CardSupertype = {}));
+})(CardSupertype || (exports.CardSupertype = CardSupertype = {}));
 var CardType;
 (function (CardType) {
     CardType["Action"] = "Action";
@@ -62,12 +62,12 @@ var CardType;
     CardType["Champion"] = "Champion";
     CardType["RegaliaItem"] = "Regalia Item";
     CardType["RegaliaWeapon"] = "Regalia Weapon";
-})(CardType = exports.CardType || (exports.CardType = {}));
+})(CardType || (exports.CardType = CardType = {}));
 var CardVariant;
 (function (CardVariant) {
     CardVariant["Foil"] = "Foil";
     CardVariant["StarFoil"] = "Star Foil";
-})(CardVariant = exports.CardVariant || (exports.CardVariant = {}));
+})(CardVariant || (exports.CardVariant = CardVariant = {}));
 var IndexCardElement;
 (function (IndexCardElement) {
     IndexCardElement["ARCANE"] = "Arcane";
@@ -83,4 +83,4 @@ var IndexCardElement;
     IndexCardElement["WATER"] = "Water";
     IndexCardElement["WIND"] = "Wind";
     IndexCardElement["EXALTED"] = "Exalted";
-})(IndexCardElement = exports.IndexCardElement || (exports.IndexCardElement = {}));
+})(IndexCardElement || (exports.IndexCardElement = IndexCardElement = {}));

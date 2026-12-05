@@ -13,7 +13,7 @@ const pricingReply = async (interaction, setPrefix, cardUUID, editionUUID) => {
             cards = sealedProducts;
         }
         else {
-            cards = await Promise.resolve().then(() => require(path.resolve(__dirname, `../api-data/${setPrefix}.json`)));
+            cards = await Promise.resolve(`${path.resolve(__dirname, `../api-data/${setPrefix}.json`)}`).then(s => require(s));
         }
         if (!cards) {
             return interaction.reply({

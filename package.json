@@ -24,7 +24,7 @@
     "shx": "^0.3.4"
   },
   "devDependencies": {
-    "typescript": "^4.5.4"
+    "typescript": "5.9.3"
   },
   "scripts": {
     "build": "echo \"Silvie is pre-built using build-local.\"",

@@ -34,7 +34,7 @@ const command = {
                 content: 'I can\'t find that set.',
             });
         }
-        const cards = await Promise.resolve().then(() => require(path.resolve(__dirname, `../api-data/${filename}.json`)));
+        const cards = await Promise.resolve(`${path.resolve(__dirname, `../api-data/${filename}.json`)}`).then(s => require(s));
         if (!cards) {
             return interaction.reply({
                 content: 'Something went wrong, please try again!',
@@ -83,7 +83,7 @@ const command = {
                 return new discord_js_1.MessageButton()
                     .setCustomId(`variant-select --- ${set.prefix}~~~${card.uuid}~~~${edition.uuid}~~~${circulation.uuid}`)
                     .setLabel(`${card.name} (${edition.collector_number}) [${options.rarity.find(entry => `${entry.value}` === `${edition.rarity}`).text}]`)
-                    .setStyle(1 /* PRIMARY */);
+                    .setStyle(1 /* MessageButtonStyles.PRIMARY */);
             }));
             return interaction.reply({
                 content: 'I found multiple variants, which one do you want to see?',
@@ -105,7 +105,7 @@ const command = {
         if (!set || Object.keys(sets).indexOf(set) === -1) {
             return;
         }
-        const setData = await Promise.resolve().then(() => require(`../api-data/${set}.json`));
+        const setData = await Promise.resolve(`${`../api-data/${set}.json`}`).then(s => require(s));
         return [...setData.filter((entry, index) => {
                 if (!card) {
                     return index < 25;

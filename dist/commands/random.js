@@ -33,7 +33,7 @@ const command = {
         else {
             set = sets[(0, array_1.shuffleArray)([...Object.keys(sets)])[0]];
         }
-        const cards = await Promise.resolve().then(() => require(path.resolve(__dirname, `../api-data/${set.prefix}.json`)));
+        const cards = await Promise.resolve(`${path.resolve(__dirname, `../api-data/${set.prefix}.json`)}`).then(s => require(s));
         if (!cards) {
             return interaction.reply({
                 content: 'Something went wrong, please try again!',

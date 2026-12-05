@@ -27,8 +27,7 @@ client.once('ready', () => {
 });
 
 client.on('ready', () => {
-	client.user.setActivity('Grand Archive', {
-		name: 'Grand Archive TCG',
+	client.user.setActivity('Grand Archive TCG', {
 		type: 'PLAYING',
 		url: 'https://grandarchivetcg.com'
 	});

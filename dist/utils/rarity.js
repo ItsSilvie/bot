@@ -6,14 +6,14 @@ const getRarityCodeFromRarityId = (rarityId) => {
         throw new Error(`Unhandled rarity ID: ${rarityId}`);
     }
     const rarityArr = [
-        'C',
-        'U',
-        'R',
-        'SR',
-        'UR',
-        'PR',
-        'CSR',
-        'CUR',
+        'C', // 1
+        'U', // 2
+        'R', // 3
+        'SR', // 4
+        'UR', // 5
+        'PR', // 6
+        'CSR', // 7
+        'CUR', // 8
         'CPR', // 9
     ];
     return rarityArr[rarityId - 1];
@@ -30,4 +30,4 @@ var Rarity;
     Rarity["CSR"] = "Collector Super Rare";
     Rarity["CUR"] = "Collector Ultra Rare";
     Rarity["CPR"] = "Collector Promo Rare";
-})(Rarity = exports.Rarity || (exports.Rarity = {}));
+})(Rarity || (exports.Rarity = Rarity = {}));

@@ -6,12 +6,12 @@ const CDN_REPO_LOCAL_PATH = '../img.silvie.org/docs';
 const shortenerWordsDataPath = `${CDN_REPO_LOCAL_PATH}/cdn`;
 const allCards = async () => {
     try {
-        const sets = await Promise.resolve().then(() => require(path.resolve(__dirname, `../api-data/sets.json`)));
+        const sets = await Promise.resolve(`${path.resolve(__dirname, `../api-data/sets.json`)}`).then(s => require(s));
         let cards = [];
         const setPrefixes = Object.values(sets).map(entry => entry.prefix);
         for (let i = 0; i < setPrefixes.length; i++) {
             const setPrefix = setPrefixes[i];
-            const setCards = await Promise.resolve().then(() => require(path.resolve(__dirname, `../api-data/${setPrefix}.json`)));
+            const setCards = await Promise.resolve(`${path.resolve(__dirname, `../api-data/${setPrefix}.json`)}`).then(s => require(s));
             cards = [
                 ...cards,
                 ...setCards.filter(({ uuid }) => !cards.find(entry => entry.uuid === uuid)),

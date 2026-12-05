@@ -7,12 +7,12 @@ const BLOG_REPO_LOCAL_PATH = '../blog.silvie.org';
 const blogCustomTemplatesPath = `${BLOG_REPO_LOCAL_PATH}/_includes/custom-templates`;
 const allCards = async () => {
     try {
-        const sets = await Promise.resolve().then(() => require(path.resolve(__dirname, `../api-data/sets.json`)));
+        const sets = await Promise.resolve(`${path.resolve(__dirname, `../api-data/sets.json`)}`).then(s => require(s));
         let cards = [];
         const setPrefixes = Object.values(sets).map(entry => entry.prefix);
         for (let i = 0; i < setPrefixes.length; i++) {
             const setPrefix = setPrefixes[i];
-            const setCards = await Promise.resolve().then(() => require(path.resolve(__dirname, `../api-data/${setPrefix}.json`)));
+            const setCards = await Promise.resolve(`${path.resolve(__dirname, `../api-data/${setPrefix}.json`)}`).then(s => require(s));
             cards = [
                 ...cards,
                 ...setCards.filter(({ uuid }) => !cards.find(entry => entry.uuid === uuid)),
@@ -49,7 +49,7 @@ const generateCardsByMiscTemplate = async () => {
         });
         const templateDataElements = [];
         for (let i = 0; i < sortedThings.length; i++) {
-            if (i === config.limit ?? 9999999) {
+            if (i === (config.limit ?? 9999999)) {
                 break;
             }
             const { cards, editions, countFoil, countNonFoil, thing, } = sortedThings[i];

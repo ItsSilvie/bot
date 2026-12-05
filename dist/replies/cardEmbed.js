@@ -4,7 +4,7 @@ exports.embedCard = void 0;
 const path = require("path");
 const gaIndex_1 = require("../embeds/gaIndex");
 const embedCard = async (interaction, setPrefix, cardUUID, editionUUID, config) => {
-    const cards = await Promise.resolve().then(() => require(path.resolve(__dirname, `../api-data/${setPrefix}.json`)));
+    const cards = await Promise.resolve(`${path.resolve(__dirname, `../api-data/${setPrefix}.json`)}`).then(s => require(s));
     if (!cards) {
         return interaction.reply({
             content: 'Something went wrong, please try again!',
