@@ -45,15 +45,11 @@ const command = {
         return subcommand
             .setName(command.name)
             .setDescription('simulator.silvie.org, right here on Discord.')
-            .addStringOption(option => {
-            Object.entries(setCategoryMap).forEach(([key, { name }]) => {
-                option.addChoice(name, key);
-            });
-            return option
-                .setName('set')
-                .setDescription('Which set is the card part of?')
-                .setRequired(true);
-        })
+            .addStringOption(option => option
+            .setName('set')
+            .setDescription('Which set is the card part of?')
+            .setRequired(true)
+            .addChoices(...Object.entries(setCategoryMap).map(([key, { name }]) => ({ name, value: key }))))
             .addStringOption(option => option
             .setName('category')
             .setDescription('What is the card\'s name?')

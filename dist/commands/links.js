@@ -7,15 +7,11 @@ const command = {
         return subcommand
             .setName(command.name)
             .setDescription('Returns a chosen Grand Archive URL.')
-            .addStringOption(option => {
-            links_1.default.forEach(({ name }) => {
-                option.addChoice(name, name);
-            });
-            return option
-                .setName('to')
-                .setDescription('What link would you like?')
-                .setRequired(true);
-        });
+            .addStringOption(option => option
+            .setName('to')
+            .setDescription('What link would you like?')
+            .setRequired(true)
+            .addChoices(...links_1.default.map(({ name }) => ({ name, value: name }))));
     },
     handler: async (interaction) => {
         const topic = interaction.options.getString('to');

@@ -1,2 +1,2 @@
-release: yarn build-api-data & yarn deployCommands
+release: yarn build-api-data-heroku && yarn deployCommands
 worker: yarn start
