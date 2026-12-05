@@ -42,10 +42,10 @@ const generateDeckBuilderData = async () => {
             console.log(`    ...card ${j + 1}/${cardData.length}...`);
             const card = cardData[j];
             const cardSearchDataObj = {
-                [types_1.CardSearchDataKeys.CostType]: typeof card.cost_memory === 'number' ? (types_1.CardSearchDataValues.CostMemory) : (types_1.CardSearchDataValues.CostReserve),
+                [types_1.CardSearchDataKeys.CostType]: card.cost?.type === 'memory' ? (types_1.CardSearchDataValues.CostMemory) : (types_1.CardSearchDataValues.CostReserve),
                 [types_1.CardSearchDataKeys.Filter]: {
                     [types_1.CardSearchFilterKeys.Classes]: card.classes ?? undefined,
-                    [types_1.CardSearchFilterKeys.Element]: card.element,
+                    [types_1.CardSearchFilterKeys.Element]: card.elements[0],
                     [types_1.CardSearchFilterKeys.Elements]: card.elements,
                     [types_1.CardSearchFilterKeys.SubTypes]: card.subtypes ?? undefined,
                     [types_1.CardSearchFilterKeys.Types]: card.types ?? undefined,

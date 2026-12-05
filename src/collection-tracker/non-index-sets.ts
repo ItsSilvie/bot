@@ -28,6 +28,7 @@ nonIndexSets.push([
         set: SAMPLE,
         uuid: 'cmt-013',
       }],
+      elements: ['NORM'],
       name: 'Lorraine, Wandering Warrior',
       uuid: 'cmt-013',
     }, {
@@ -50,6 +51,7 @@ nonIndexSets.push([
         set: SAMPLE,
         uuid: 'cmt-013-oil',
       }],
+      elements: ['NORM'],
       name: 'Lorraine, Wandering Warrior',
       uuid: 'cmt-013-oil',
     }, {
@@ -72,6 +74,7 @@ nonIndexSets.push([
         set: SAMPLE,
         uuid: 'cmt-013-matte',
       }],
+      elements: ['NORM'],
       name: 'Lorraine, Wandering Warrior',
       uuid: 'cmt-013-matte',
     }, {
@@ -93,6 +96,7 @@ nonIndexSets.push([
         set: SAMPLE,
         uuid: 'sample-000',
       }],
+      elements: ['NORM'],
       name: 'Lorraine, Festive Night',
       uuid: 'sample-000',
     }, {
@@ -115,6 +119,7 @@ nonIndexSets.push([
         set: SAMPLE,
         uuid: 'sample-000-star',
       }],
+      elements: ['NORM'],
       name: 'Lorraine, Festive Night',
       uuid: 'sample-000-star',
     }, {
@@ -136,6 +141,7 @@ nonIndexSets.push([
         set: SAMPLE,
         uuid: 'doap-1st-sample-lww',
       }],
+      elements: ['NORM'],
       name: 'Lorraine, Wandering Warrior',
       uuid: 'doap-1st-sample-lww',
     }, {
@@ -157,6 +163,7 @@ nonIndexSets.push([
         set: SAMPLE,
         uuid: 'doap-1st-sample-lb',
       }],
+      elements: ['NORM'],
       name: 'Lorraine, Blademaster',
       uuid: 'doap-1st-sample-lb',
     }, {
@@ -178,6 +185,7 @@ nonIndexSets.push([
         set: SAMPLE,
         uuid: 'doap-1st-sample-lck',
       }],
+      elements: ['NORM'],
       name: 'Lorraine, Crux Knight',
       uuid: 'doap-1st-sample-lck',
     }],
@@ -1269,6 +1277,7 @@ nonIndexSets.push([
         set: KS_METAL,
         uuid: 'white-013',
       }],
+      elements: ['NORM'],
       name: '[White] Lorraine, Wandering Warrior',
       uuid: 'white-013',
     }, {
@@ -1291,6 +1300,7 @@ nonIndexSets.push([
         set: KS_METAL,
         uuid: 'blue-013',
       }],
+      elements: ['NORM'],
       name: '[Blue] Lorraine, Wandering Warrior ($300+',
       uuid: 'blue-013',
     }, {
@@ -1313,6 +1323,7 @@ nonIndexSets.push([
         set: KS_METAL,
         uuid: 'red-013',
       }],
+      elements: ['NORM'],
       name: '[Red] Lorraine, Wandering Warrior',
       uuid: 'red-013',
     }, {
@@ -1335,6 +1346,7 @@ nonIndexSets.push([
         set: KS_METAL,
         uuid: 'silver-013',
       }],
+      elements: ['NORM'],
       name: '[Silver] Lorraine, Wandering Warrior',
       uuid: 'silver-013',
     }, {
@@ -1357,6 +1369,7 @@ nonIndexSets.push([
         set: KS_METAL,
         uuid: 'gold-013',
       }],
+      elements: ['NORM'],
       name: '[Gold] Lorraine, Wandering Warrior',
       uuid: 'gold-013',
     }],

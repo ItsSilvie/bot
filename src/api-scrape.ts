@@ -9,7 +9,9 @@ const httpsAgent = new https.Agent({
 });
 
 const apiScrape = async () => {
-  const [_, __, cardSetArg] = process.argv;
+  const args = process.argv.slice(2);
+  const forceRefresh = args.includes('--force') || args.includes('--force-refresh');
+  const cardSetArg = args.find(arg => arg !== '--force' && arg !== '--force-refresh');
 
   const getOptions = async () => {
     const response = await fetch(`${API_BASE}/option/search`, {
@@ -20,6 +22,10 @@ const apiScrape = async () => {
     }
 
     return response.json();
+  }
+
+  if (forceRefresh) {
+    console.log('  ...force refreshing all card images...');
   }
 
   const options = await getOptions();
@@ -118,7 +124,7 @@ const apiScrape = async () => {
         const cardEdition = cardEditionsInSet[j];
         const existingEditionMatch = existingCardData?.editions?.find((edition: any) => edition.uuid === cardEdition.uuid);
 
-        if (existingEditionMatch && existingEditionMatch.last_update === cardEdition.last_update) {
+        if (!forceRefresh && existingEditionMatch && existingEditionMatch.last_update === cardEdition.last_update) {
           // If the edition exists and is up-to-date, we can skip it
           console.log(`      ...skipping ${j + 1}/${cardEditionsInSet.length} (not updated)...`);
         } else {
@@ -133,7 +139,7 @@ const apiScrape = async () => {
           const editionOrientation = cardOrientationsInEdition[k];
           const existingOrientationMatch = existingCardOrientationsInEdition.find(orientation => orientation.edition.uuid === editionOrientation.edition.uuid);
 
-          if (existingOrientationMatch && existingOrientationMatch.edition.last_update === editionOrientation.edition.last_update) {
+          if (!forceRefresh && existingOrientationMatch && existingOrientationMatch.edition.last_update === editionOrientation.edition.last_update) {
             // If the other orientation edition exists and is up-to-date, we can skip it
             console.log(`        ...skipping orientation ${k + 1}/${cardOrientationsInEdition.length} (not updated)...`);
           } else {

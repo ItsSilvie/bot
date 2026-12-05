@@ -14,7 +14,7 @@ const indexEmbed = async (card, edition, config) => {
         const embed = new discord_js_1.MessageEmbed()
             .setTitle(card.name)
             .setImage(`https://img.silvie.org/api-data/${edition.uuid}.jpg`)
-            .setColor((0, card_1.getEmbedColorFromElement)(types_1.IndexCardElement[card.element]));
+            .setColor(card.elements[0] ? (0, card_1.getEmbedColorFromElement)(types_1.IndexCardElement[card.elements[0]]) : '#111111');
         if (config?.imageOnly) {
             embed.setDescription(`${set.name}\n${set.prefix} · ${set.language} — ${collector_number ?? 'Unnumbered'}${edition.rarity ? ` · ${options.rarity.find(entry => `${entry.value}` === `${edition.rarity}`).text}` : '-'}`);
             return embed;

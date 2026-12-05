@@ -278,8 +278,8 @@ const pricingEmbed = async (card, edition) => {
     if (edition !== 'SEALED') {
         embed.setDescription(`**${set.name}**\n${set.prefix} · ${set.language} — ${collector_number ?? 'Unnumbered'}${edition.rarity ? ` · ${options.rarity.find(entry => `${entry.value}` === `${edition.rarity}`).text}` : '-'}`);
     }
-    if ("element" in card) {
-        embed.setColor((0, card_1.getEmbedColorFromElement)(types_1.IndexCardElement[card.element]));
+    if ("elements" in card && card.elements[0]) {
+        embed.setColor((0, card_1.getEmbedColorFromElement)(types_1.IndexCardElement[card.elements[0]]));
     }
     if (pricingData?.nonFoil) {
         embed.addField(isSealedProduct ? 'Sealed' : 'Non-foil', pricingData.nonFoil);

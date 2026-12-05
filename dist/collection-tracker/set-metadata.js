@@ -39,6 +39,16 @@ const getSetLogo = (setPrefix) => {
         case 'AMBSD':
         case 'AMBDP':
             return 'AMB.png';
+        case 'CBL':
+        case 'CBL 1st':
+        case 'CBLEVP':
+        case 'CBLOS':
+        case 'CBLP':
+        case 'PD-HMO':
+        case 'PD-SKY':
+        case 'ReC-HMO':
+        case 'ReC-SKY':
+            return 'CBL.png';
         case 'DOA 1st':
         case 'DOA Alter':
         case 'DOASD':
@@ -109,6 +119,16 @@ const getSetCategory = (setPrefix) => {
         case 'ReC-HVF':
         case 'ReC-IDY':
             return 'Mortal Ambition';
+        case 'CBL':
+        case 'CBL 1st':
+        case 'CBLEVP':
+        case 'CBLOS':
+        case 'CBLP':
+        case 'PD-HMO':
+        case 'PD-SKY':
+        case 'ReC-HMO':
+        case 'ReC-SKY':
+            return '.asphodel/cantabile';
         case 'DOA 1st':
         case 'DOA Alter':
         case 'DOASD':
@@ -194,17 +214,23 @@ const getSetInfo = (setPrefix) => {
                 type: [SetType.Standard],
                 year: 2025,
             };
+        case 'CBL':
+        case 'CBL 1st':
+        case 'CBLOS':
+        case 'DTR Alter':
         case 'RDO':
         case 'RDO 1st':
         case 'RDOA':
-        case 'DTR Alter':
             return {
                 type: [SetType.Standard],
                 year: 2026,
             };
+        case 'CBLP':
         case 'RDOP':
         case 'RDOPD':
         case 'PP1':
+        case 'PD-HMO':
+        case 'PD-SKY':
             return {
                 type: [SetType.Pantheon],
                 year: 2026,
@@ -218,6 +244,8 @@ const getSetInfo = (setPrefix) => {
                 year: 2025,
             };
         case 'ReC-AUR':
+        case 'ReC-MST':
+        case 'ReC-SKY':
             return {
                 type: [SetType.Deck],
                 year: 2026,
@@ -316,6 +344,7 @@ const getSetInfo = (setPrefix) => {
                 year: 2025,
             };
         case 'P26':
+        case 'CBLEVP':
         case 'RDOEVP':
         case 'PRDEVP':
             return {
