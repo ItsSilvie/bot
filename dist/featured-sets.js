@@ -10,7 +10,7 @@ const httpsAgent = new https.Agent({ rejectUnauthorized: false });
 const featuredSetsPath = './src/api-data/featured-sets.json';
 const logoPath = '../img.silvie.org/docs/cdn/collection-tracker/logo';
 const downloadFeaturedSetLogos = async () => {
-    const featuredSets = await (0, node_fetch_1.default)(`${constants_1.API_BASE}/featured-sets`, { agent: httpsAgent })
+    const featuredSets = await (0, node_fetch_1.default)(`${constants_1.API_BASE}/featured-sets?limit=999`, { agent: httpsAgent })
         .then(response => {
         if (!response.ok) {
             throw new Error(`Unable to fetch featured sets (${response.status})`);

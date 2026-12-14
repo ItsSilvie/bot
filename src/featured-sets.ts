@@ -21,7 +21,7 @@ const featuredSetsPath = './src/api-data/featured-sets.json';
 const logoPath = '../img.silvie.org/docs/cdn/collection-tracker/logo';
 
 export const downloadFeaturedSetLogos = async (): Promise<FeaturedSet[]> => {
-  const featuredSets = await fetch(`${API_BASE}/featured-sets`, { agent: httpsAgent })
+  const featuredSets = await fetch(`${API_BASE}/featured-sets?limit=999`, { agent: httpsAgent })
     .then(response => {
       if (!response.ok) {
         throw new Error(`Unable to fetch featured sets (${response.status})`);
